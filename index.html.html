@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Central de Dúvidas - Ecomarine Apart-hotel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --eco-navy: #305A7C;
+      --eco-green-dark: #009344;
+      --eco-green-lime: #85C309;
+      --eco-sun-yellow: #FFE500;
+      --eco-sun-orange: #F6931E;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .font-brand {
+      font-family: 'Nunito', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .eco-bottom-bar {
+      background: linear-gradient(90deg, #009344 0%, #85C309 35%, #305A7C 72%, #F6931E 100%);
+    }
+
+    .eco-sun-badge {
+      background: linear-gradient(135deg, #FFE500 0%, #F6931E 100%);
+    }
+
+    .eco-btn-green {
+      background: linear-gradient(135deg, #009344 0%, #85C309 100%);
+    }
+    .eco-btn-green:hover {
+      filter: brightness(0.95);
+    }
+
+    .chat-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .chat-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .chat-scroll::-webkit-scrollbar-thumb {
+      background-color: rgba(48, 90, 124, 0.28);
+      border-radius: 9999px;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .msg-anim {
+      animation: fadeSlideIn 0.22s ease-out forwards;
+    }
+
+    /* Espaçamento confortável entre parágrafos, listas e blocos para leitura rápida no celular */
+    .assistant-prose {
+      line-height: 1.68;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .assistant-prose p {
+      margin: 0;
+    }
+    .assistant-prose .section-title {
+      margin-top: 10px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(48, 90, 124, 0.14);
+    }
+    .assistant-prose .section-title:first-child {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: none;
+    }
+    .assistant-prose ul {
+      padding-left: 1.15rem;
+      list-style-type: disc;
+      margin: 0;
+    }
+    .assistant-prose li + li {
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body class="min-h-[100dvh] flex flex-col bg-[#eef4f8] text-black antialiased selection:bg-[#FFE500]/40 selection:text-black">
+  <!-- Contêiner principal adaptável: estreito no celular, amplo em 2 colunas no notebook -->
+  <div class="w-full max-w-[540px] lg:max-w-[1140px] mx-auto min-h-[100dvh] lg:h-[100dvh] flex flex-col bg-[#f6f9fb] shadow-lg sm:border-x sm:border-[#305A7C]/15">
+    <!-- Cabeçalho em azul marinho da identidade visual com logotipo em branco -->
+    <header class="w-full bg-[#305A7C] shadow-sm border-b border-white/10 shrink-0">
+      <div class="eco-bottom-bar h-1.5 w-full"></div>
+      <div class="px-4 py-5 sm:py-6 flex items-center justify-between gap-3">
+        <!-- Bloco do Logotipo Oficial um pouco maior à esquerda -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="p-1.5 shrink-0" aria-label="Logotipo Ecomarine Apart-hotel">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 430 175"
+              class="h-16 sm:h-[76px] w-auto block"
+              role="img"
+              aria-labelledby="ecomarineLogoTitle"
+            >
+              <title id="ecomarineLogoTitle">Ecomarine Apart-hotel</title>
+              <defs>
+                <linearGradient id="ecoLeafGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#009344" />
+                  <stop offset="100%" stop-color="#85C309" />
+                </linearGradient>
+                <linearGradient id="ecoWaveGreenGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+                  <stop offset="0%" stop-color="#85C309" />
+                  <stop offset="55%" stop-color="#85C309" />
+                  <stop offset="100%" stop-color="#6db113" />
+                </linearGradient>
+                <linearGradient id="ecoSunGrad" x1="0%" y1="85%" x2="100%" y2="15%">
+                  <stop offset="0%" stop-color="#FFE500" />
+                  <stop offset="100%" stop-color="#F6931E" />
+                </linearGradient>
+              </defs>
+
+              <!-- Sol Nascente com recortes no azul do cabeçalho -->
+              <g transform="translate(248, 8)">
+                <circle cx="48" cy="44" r="40" fill="url(#ecoSunGrad)" />
+                <path d="M 6 33 Q 45 27 89 41 L 89 46 Q 45 32 6 38 Z" fill="#305A7C" />
+                <path d="M 8 53 Q 48 46 88 58 L 88 63 Q 48 51 8 58 Z" fill="#305A7C" />
+                <rect x="0" y="69" width="96" height="22" fill="#305A7C" />
+              </g>
+
+              <!-- Gota / Folha Verde à esquerda envolvendo o "e" minúsculo -->
+              <path
+                d="M 54 14 C 54 14, 14 34, 14 68 C 14 89, 30 103, 50 103 C 70 103, 84 88, 84 68 C 84 52, 69 44, 62 32 C 57 23, 54 14, 54 14 Z"
+                fill="url(#ecoLeafGrad)"
+              />
+              <text
+                x="49"
+                y="91"
+                text-anchor="middle"
+                fill="#305A7C"
+                font-family="Nunito, 'Plus Jakarta Sans', sans-serif"
+                font-weight="900"
+                font-size="68"
+              >e</text>
+
+              <!-- Letras "co" em Verde Lima (#85C309) -->
+              <text
+                x="86"
+                y="92"
+                fill="#85C309"
+                font-family="Nunito, 'Plus Jakarta Sans', sans-serif"
+                font-weight="800"
+                font-size="44"
+                letter-spacing="-1"
+              >co</text>
+
+              <!-- Letras "marine" em Branco para contraste sobre o azul -->
+              <text
+                x="138"
+                y="92"
+                fill="#FFFFFF"
+                font-family="Nunito, 'Plus Jakarta Sans', sans-serif"
+                font-weight="900"
+                font-size="60"
+                letter-spacing="-1.5"
+              >m</text>
+              <text
+                x="194"
+                y="92"
+                fill="#FFFFFF"
+                font-family="Nunito, 'Plus Jakarta Sans', sans-serif"
+                font-weight="800"
+                font-size="46"
+                letter-spacing="-0.8"
+              >arine</text>
+
+              <!-- Onda Superior em Branco -->
+              <path
+                d="M 8 103 C 62 126, 128 124, 196 105 L 246 105 C 165 131, 78 139, 8 103 Z"
+                fill="#FFFFFF"
+              />
+              <path
+                d="M 353 96 C 367 101, 381 108, 391 116 C 378 110, 365 105, 353 102 Z"
+                fill="#FFFFFF"
+              />
+
+              <!-- Onda Inferior em Degradê Verde -->
+              <path
+                d="M 38 124 C 110 156, 185 132, 258 114 C 314 101, 366 108, 405 130 C 362 115, 312 113, 258 128 C 185 148, 108 168, 38 124 Z"
+                fill="url(#ecoWaveGreenGrad)"
+              />
+
+              <!-- Texto "Apart-hotel" em Branco -->
+              <text
+                x="384"
+                y="156"
+                text-anchor="end"
+                fill="#FFFFFF"
+                font-family="Nunito, 'Plus Jakarta Sans', sans-serif"
+                font-weight="800"
+                font-size="25"
+                letter-spacing="-0.3"
+              >Apart-hotel</text>
+            </svg>
+          </div>
+
+          <div class="min-w-0 flex-1 flex flex-col items-center text-center">
+            <h1 class="font-brand text-base font-extrabold tracking-tight text-white leading-tight">
+              Central de Dúvidas
+            </h1>
+            <span class="eco-sun-badge mt-1 inline-flex items-center justify-center px-3 py-0.5 rounded-full text-[11px] font-bold text-black text-center">
+              Atendimento Virtual
+            </span>
+          </div>
+        </div>
+
+        <!-- Botão direto WhatsApp da Érica -->
+        <a
+          href="https://wa.me/5547999787713"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="eco-btn-green inline-flex items-center justify-center gap-1.5 px-3.5 py-3 rounded-2xl text-white text-xs font-extrabold shadow-xs transition shrink-0 min-h-[46px]"
+        >
+          <span>Falar com a Érica</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Área adaptável: empilhada no celular, lado a lado (menu + chat) no notebook -->
+    <div class="flex-1 flex flex-col lg:flex-row min-h-0">
+      <!-- Faixa de transparência e atalhos rápidos maiores para toque no celular -->
+      <section aria-label="Atalhos rápidos de dúvidas" class="w-full lg:w-[340px] lg:shrink-0 bg-[#eef4f8] border-b lg:border-b-0 lg:border-r border-[#305A7C]/15 shrink-0 lg:overflow-y-auto chat-scroll">
+        <div class="px-4 py-3.5 lg:py-4">
+          <p class="text-xs text-black/80 leading-relaxed mb-3">
+            Sou a <strong class="text-[#305A7C]">Central de Dúvidas</strong> virtual do Ecomarine (não sou a Érica em pessoa; o WhatsApp dela é <strong class="text-[#305A7C]">+55 47 99978-7713</strong>). Toque em um tema ou pergunte abaixo:
+          </p>
+          <div id="quick-topics" class="grid grid-cols-2 lg:grid-cols-1 gap-2.5">
+            <!-- Botões rápidos maiores preenchidos via JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Área principal de conversa -->
+      <main class="flex-1 w-full px-3.5 lg:px-6 py-4 flex flex-col min-h-0">
+        <div
+          id="chat-messages"
+          role="log"
+          aria-live="polite"
+          aria-label="Histórico da conversa"
+          class="flex-1 chat-scroll overflow-y-auto space-y-4 pb-4 pr-1"
+        >
+          <!-- Mensagens renderizadas dinamicamente -->
+        </div>
+
+        <!-- Formulário de envio de mensagem -->
+        <form
+          id="chat-form"
+          class="mt-2 bg-white border-2 border-[#305A7C]/20 rounded-2xl shadow-sm p-2 flex items-end gap-2 focus-within:border-[#305A7C] transition shrink-0"
+        >
+          <label for="user-input" class="sr-only">Digite sua dúvida sobre a hospedagem</label>
+          <textarea
+            id="user-input"
+            rows="1"
+            placeholder="Pergunte sobre piscina, check-out, lavanderia, praias..."
+            class="w-full resize-none bg-transparent px-3 py-2.5 text-sm text-black placeholder:text-black/45 focus:outline-none max-h-32"
+          ></textarea>
+          <button
+            type="submit"
+            id="send-btn"
+            class="px-4 py-3 rounded-xl bg-[#305A7C] hover:bg-[#23445e] active:scale-[0.98] text-white text-sm font-bold shadow-xs transition shrink-0 cursor-pointer min-h-[46px]"
+          >
+            Enviar
+          </button>
+        </form>
+      </main>
+    </div>
+
+    <!-- Rodapé institucional -->
+    <footer class="w-full bg-white border-t border-[#305A7C]/15 py-2.5 px-4 text-center text-[11px] text-[#305A7C] font-medium shrink-0">
+      Rua Luiz Hunger, 57 - Penha/SC · WhatsApp Érica: +55 47 99978-7713 · @ecomarineapart
+    </footer>
+  </div>
+
+  <script>
+    /**
+     * Central de Dúvidas - Ecomarine Apart-hotel
+     * Motor de resposta restrito à base de conhecimento do guia e às regras operacionais.
+     */
+    (function () {
+      'use strict';
+
+      const sessionState = {
+        priceLegendShown: false,
+        messageCount: 0
+      };
+
+      const QUICK_TOPICS = [
+        { label: '🆘 Emergência', query: 'Emergência: quem chamar e farmácias?', highlight: 'emergency' },
+        { label: '🛡️ Regras de segurança', query: 'Quais são as regras de segurança da pousada, piscina e apartamentos?', highlight: 'security' },
+        { label: '⭐ Avaliações', query: 'Como posso avaliar o Ecomarine Apart-hotel?', highlight: 'review' },
+        { label: '🏊 Piscina e Jacuzzi', query: 'Como funcionam a piscina e a jacuzzi e quais os cuidados?' },
+        { label: '🕒 Check-in e Check-out', query: 'Quais são os horários de check-in e check-out?' },
+        { label: '🔑 Apartamentos', query: 'Como funcionam o Wi-Fi, ar-condicionado, cozinha e regras do apartamento?' },
+        { label: '🏡 Estrutura', query: 'Qual a estrutura da pousada (churrasqueira, estacionamento, cadeiras e guarda-sol)?' },
+        { label: '🧺 Serviços, Limpeza e Lavanderia', query: 'Como funcionam os serviços, café da manhã, limpeza durante a estadia e lavanderia?' },
+        { label: '🐾 Regras de Pet', query: 'Posso levar pet e quais são as regras?' },
+        { label: '🎢 Beto Carrero', query: 'Como funciona o Beto Carrero e os ingressos?' },
+        { label: '🍕 Pizzarias e Restaurantes', query: 'Quais pizzarias e restaurantes vocês indicam?' },
+        { label: '🏖️ Praias, Passeios e Bancos', query: 'Quais praias, passeios e bancos vocês indicam em Penha?' }
+      ];
+
+      function normalizeText(str) {
+        return (str || '')
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .trim();
+      }
+
+      function formatPriceSymbols(count) {
+        const symbols = '💲'.repeat(count);
+        if (!sessionState.priceLegendShown) {
+          sessionState.priceLegendShown = true;
+          return `${symbols} *(mais 💲 = mais caro)*`;
+        }
+        return symbols;
+      }
+
+      function renderFormattedText(rawText) {
+        const escapeHtml = (s) =>
+          s
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;');
+
+        const paragraphs = rawText
+          .split(/\n+/)
+          .map((line) => line.trim())
+          .filter(Boolean);
+
+        const htmlBlocks = paragraphs.map((trimmed) => {
+          const mapMatch = trimmed.match(/^📍\s*MAPA:\s*(https?:\/\/\S+)$/);
+          if (mapMatch) {
+            const url = mapMatch[1];
+            return `<div class="pt-0.5"><a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-[#eef4f8] hover:bg-[#dfe9f1] text-[#305A7C] font-bold text-xs border border-[#305A7C]/25 transition min-h-[42px]"><span class="inline-flex items-center gap-1.5"><span>📍</span><span>Abrir no Google Maps</span></span><span aria-hidden="true" class="opacity-70">↗</span></a></div>`;
+          }
+
+          const beachMatch = trimmed.match(/^🏖️\s*PRAIA:\s*([^|]+?)\s*\|\s*([^|]*?)\s*\|\s*(https?:\/\/\S+)$/);
+          if (beachMatch) {
+            const name = escapeHtml(beachMatch[1].trim());
+            const note = escapeHtml(beachMatch[2].trim());
+            const url = beachMatch[3].trim();
+            return `<div class="py-1.5 border-b border-[#305A7C]/10 last:border-b-0 flex items-center justify-between gap-3">
+              <div class="min-w-0 leading-snug">
+                <strong class="font-bold text-[#305A7C] text-[13.5px]">${name}</strong>${note ? ` <span class="text-black/75 text-xs">— ${note}</span>` : ''}
+              </div>
+              <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#f2f9e6] hover:bg-[#e4f3cc] text-[#009344] border border-[#009344]/25 font-bold text-xs whitespace-nowrap transition shadow-2xs">
+                <span>📍</span><span>Mapa</span><span aria-hidden="true">↗</span>
+              </a>
+            </div>`;
+          }
+
+          const placeMatch = trimmed.match(/^📍\s*LOCAL:\s*([^|]+?)\s*\|\s*([^|]*?)\s*\|\s*(https?:\/\/\S+)$/);
+          if (placeMatch) {
+            const name = escapeHtml(placeMatch[1].trim());
+            const note = escapeHtml(placeMatch[2].trim());
+            const url = placeMatch[3].trim();
+            return `<div class="py-1.5 border-b border-[#305A7C]/10 last:border-b-0 flex items-center justify-between gap-3">
+              <div class="min-w-0 leading-snug">
+                <strong class="font-bold text-[#305A7C] text-[13.5px]">${name}</strong>${note ? ` <span class="text-black/75 text-xs">— ${note}</span>` : ''}
+              </div>
+              <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#f2f9e6] hover:bg-[#e4f3cc] text-[#009344] border border-[#009344]/25 font-bold text-xs whitespace-nowrap transition shadow-2xs">
+                <span>📍</span><span>Mapa</span><span aria-hidden="true">↗</span>
+              </a>
+            </div>`;
+          }
+
+          const linkRowMatch = trimmed.match(/^🔗\s*ITEM:\s*([^|]+?)\s*\|\s*([^|]*?)\s*\|\s*(https?:\/\/\S+)$/);
+          if (linkRowMatch) {
+            const name = escapeHtml(linkRowMatch[1].trim());
+            const note = escapeHtml(linkRowMatch[2].trim());
+            const url = linkRowMatch[3].trim();
+            return `<div class="py-1.5 border-b border-[#305A7C]/10 last:border-b-0 flex items-center justify-between gap-3">
+              <div class="min-w-0 leading-snug">
+                <strong class="font-bold text-[#305A7C] text-[13.5px]">${name}</strong>${note ? ` <span class="text-black/75 text-xs">— ${note}</span>` : ''}
+              </div>
+              <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#eef4f8] hover:bg-[#dfe9f1] text-[#305A7C] border border-[#305A7C]/25 font-bold text-xs whitespace-nowrap transition shadow-2xs">
+                <span>🔗</span><span>Site</span><span aria-hidden="true">↗</span>
+              </a>
+            </div>`;
+          }
+
+          const siteMatch = trimmed.match(/^🔗\s*SITE:\s*(https?:\/\/\S+)$/);
+          if (siteMatch) {
+            const url = siteMatch[1];
+            const isGoogleSearch = /google\.com\/search/i.test(url);
+            const icon = isGoogleSearch ? '🔎' : '🔗';
+            const label = isGoogleSearch ? 'Pesquisar no Google' : 'Acessar site oficial';
+            return `<div class="pt-0.5"><a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-[#eef4f8] hover:bg-[#dfe9f1] text-[#305A7C] font-bold text-xs border border-[#305A7C]/25 transition min-h-[42px]"><span class="inline-flex items-center gap-1.5"><span>${icon}</span><span>${label}</span></span><span aria-hidden="true" class="opacity-70">↗</span></a></div>`;
+          }
+
+          if (trimmed === 'ALERTA_EMERGENCIA') {
+            return `<div class="rounded-2xl bg-[#fff1f0] border border-[#dc2626]/35 p-4 text-[13.5px] leading-[1.6] text-[#1f2937] space-y-3 shadow-2xs">
+              <div>
+                <p class="text-[11px] font-extrabold uppercase tracking-wide text-[#009344]">Emergência</p>
+                <p class="font-brand text-[16px] font-black text-[#b91c1c] leading-snug mt-0.5">🆘 Emergência: quem chamar</p>
+              </div>
+              <p><strong class="font-bold text-[#111827]">Ligue primeiro para o serviço de emergência</strong> e depois avise a <strong class="font-bold text-[#111827]">Érica</strong> (+55 47 99978-7713).</p>
+              <ul class="list-disc pl-5 space-y-1.5">
+                <li><strong class="font-bold text-[#111827]">SAMU:</strong> 192</li>
+                <li><strong class="font-bold text-[#111827]">Bombeiros:</strong> 193 ou (47) 3347-1763 · Voluntário: (47) 3345-1001</li>
+                <li><strong class="font-bold text-[#111827]">Polícia Militar:</strong> 190</li>
+                <li><strong class="font-bold text-[#111827]">Polícia Rodoviária Federal (emergência em rodovias):</strong> 191</li>
+                <li><strong class="font-bold text-[#111827]">Posto de Saúde 24h:</strong> R. Alfeu Jerônimo da Conceição, 225, Centro, Penha · (47) 3345-0002</li>
+                <li><strong class="font-bold text-[#111827]">Farmácia FarmaFaita:</strong> 24 Horas</li>
+                <li><strong class="font-bold text-[#111827]">Farmácia Preço Popular:</strong> aberta até 01h da madrugada</li>
+              </ul>
+              <p><strong class="font-bold text-[#991b1b]">Na piscina:</strong> o <strong class="font-bold text-[#111827]">botão vermelho</strong> na parte externa da casa de máquinas (logo abaixo do botão preto da jacuzzi) desliga todo o sistema na hora.</p>
+              <div class="space-y-2 pt-1">
+                <a href="https://www.google.com/maps/search/?api=1&query=R.+Alfeu+Jer%C3%B4nimo+da+Concei%C3%A7%C3%A3o+225+Centro+Penha+SC" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-[#eef4f8] hover:bg-[#dfe9f1] text-[#305A7C] font-bold text-xs border border-[#305A7C]/25 transition min-h-[42px]">
+                  <span class="inline-flex items-center gap-1.5"><span>📍</span><span>Mapa do Posto de Saúde 24h</span></span>
+                  <span aria-hidden="true" class="opacity-70">↗</span>
+                </a>
+                <a href="https://share.google/u9fGDcEfRIw6cMY0i" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-[#eef4f8] hover:bg-[#dfe9f1] text-[#305A7C] font-bold text-xs border border-[#305A7C]/25 transition min-h-[42px]">
+                  <span class="inline-flex items-center gap-1.5"><span>📍</span><span>Farmácia FarmaFaita 24 Horas</span></span>
+                  <span aria-hidden="true" class="opacity-70">↗</span>
+                </a>
+                <a href="https://maps.app.goo.gl/wTqmUWTxzTPkWNqA9" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-[#eef4f8] hover:bg-[#dfe9f1] text-[#305A7C] font-bold text-xs border border-[#305A7C]/25 transition min-h-[42px]">
+                  <span class="inline-flex items-center gap-1.5"><span>📍</span><span>Farmácia Preço Popular (até 01h)</span></span>
+                  <span aria-hidden="true" class="opacity-70">↗</span>
+                </a>
+              </div>
+            </div>`;
+          }
+
+          if (trimmed === 'ALERTA_PISCINA_SEGURANCA') {
+            return `<div class="rounded-2xl bg-[#fff1f0] border border-[#dc2626]/35 p-4 text-[13.5px] leading-[1.6] text-[#1f2937] space-y-3 shadow-2xs">
+              <div>
+                <p class="text-[11px] font-extrabold uppercase tracking-wide text-[#009344]">Piscina e Jacuzzi</p>
+                <p class="font-brand text-[16px] font-black text-[#b91c1c] leading-snug mt-0.5">⚠️ Piscina e jacuzzi: segurança e botão de emergência</p>
+              </div>
+              <p><strong class="font-bold text-[#111827]">Supervisionem as crianças o tempo todo</strong>, dentro e perto da água, mesmo na parte rasa.</p>
+              <p><strong class="font-bold text-[#991b1b]">JACUZZI: RISCO DE AFOGAMENTO POR SUCÇÃO.</strong> O ralo do fundo puxa a água com força. Cabelo solto, cordões, colares e outras joias podem ser sugados e prender a pessoa debaixo d'água. A tampa anti-sucção <strong class="font-bold text-[#111827]">reduz o risco, mas não elimina.</strong></p>
+              <ul class="list-disc pl-5 space-y-1.5">
+                <li><strong class="font-bold text-[#111827]">Nunca afundem a cabeça</strong> nem fiquem com o rosto perto do fundo da jacuzzi. Adultos e crianças.</li>
+                <li><strong class="font-bold text-[#111827]">Prendam o cabelo</strong> e <strong class="font-bold text-[#111827]">tirem cordões, colares e joias</strong> antes de entrar.</li>
+                <li>Crianças na jacuzzi só com um adulto ao lado, dentro da água.</li>
+                <li>Mãos e pés longe dos jatos e do ralo.</li>
+                <li>Não usem a cascata como escorregador e não mergulhem nem saltem no spa.</li>
+                <li>Nada de copos ou garrafas de vidro na área.</li>
+                <li>Piso molhado escorrega: andem, não corram.</li>
+                <li>Mantenham os <strong class="font-bold text-[#111827]">portões da piscina sempre trancados</strong> após o uso.</li>
+              </ul>
+              <p class="pt-1 border-t border-[#dc2626]/20"><strong class="font-bold text-[#991b1b]">BOTÃO VERMELHO DE EMERGÊNCIA:</strong> parte externa da casa de máquinas, logo abaixo do botão preto da jacuzzi. Desliga todo o sistema da piscina instantaneamente. Acione em qualquer emergência ou risco de afogamento.</p>
+            </div>`;
+          }
+
+          if (trimmed === 'CARD_BETO_INGRESSOS') {
+            return `<div class="rounded-2xl bg-white border border-[#305A7C]/15 p-4 text-[13.5px] leading-[1.6] text-[#1f2937] space-y-3 shadow-2xs">
+              <div>
+                <p class="text-[11px] font-extrabold uppercase tracking-wide text-[#009344]">Beto Carrero</p>
+                <p class="font-brand text-[16px] font-black text-[#305A7C] leading-snug mt-0.5">🎢 Ingressos do Beto Carrero</p>
+              </div>
+              <p>Somos <strong class="font-bold text-[#111827]">Ponto Autorizado</strong>. Compre com a <strong class="font-bold text-[#111827]">Érica</strong>: o <strong class="font-bold text-[#111827]">valor é o mesmo do site</strong>, ela ajuda a montar o dia certo (sem ingresso errado ou opcional desnecessário) e o pagamento é direto ao parque via link oficial (<strong class="font-bold text-[#111827]">PIX à vista</strong> ou até <strong class="font-bold text-[#111827]">10x sem juros</strong>).</p>
+              <p><strong class="font-bold text-[#b91c1c]">Atenção:</strong> na bilheteria custa o <strong class="font-bold text-[#111827]">dobro</strong> da venda antecipada — garantam com no mínimo 1 dia de antecedência.</p>
+              <div class="space-y-2 pt-1">
+                <a href="https://wa.me/5547999787713?text=Ol%C3%A1%20%C3%89rica!%20Gostaria%20de%20comprar%20ingressos%20para%20o%20Beto%20Carrero." target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-3.5 py-3 rounded-xl eco-btn-green text-white font-extrabold text-[13px] shadow-xs transition min-h-[44px]">
+                  <span>Comprar com a Érica</span>
+                </a>
+                <a href="https://www.betocarrero.com.br/duvidas-frequentes?area=programe-sua-viagem" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-[#eef4f8] hover:bg-[#dfe9f1] text-[#305A7C] font-bold text-xs border border-[#305A7C]/25 transition min-h-[42px]">
+                  <span>Dúvidas frequentes do parque (site oficial)</span>
+                  <span aria-hidden="true" class="opacity-70">↗</span>
+                </a>
+              </div>
+            </div>`;
+          }
+
+          if (trimmed === 'CARD_BETO_ESTACIONAMENTO') {
+            return `<div class="rounded-2xl bg-white border border-[#305A7C]/15 p-4 text-[13.5px] leading-[1.6] text-[#1f2937] space-y-3 shadow-2xs">
+              <div>
+                <p class="text-[11px] font-extrabold uppercase tracking-wide text-[#009344]">Beto Carrero</p>
+                <p class="font-brand text-[16px] font-black text-[#305A7C] leading-snug mt-0.5">Como ir ao parque e estacionamento</p>
+              </div>
+              <p>O Ecomarine fica a cerca de <strong class="font-bold text-[#111827]">800 m</strong> do Beto Carrero. No parque, o estacionamento custa cerca de <strong class="font-bold text-[#111827]">R$ 80 por dia</strong>. Vindo daqui, dá para ir a pé ou em poucos minutos de carro.</p>
+              <p>No parque o carrinho de bebê é alugado à parte; aqui <strong class="font-bold text-[#111827]">emprestamos sem custo</strong>.</p>
+              <div class="space-y-2 pt-1">
+                <a href="https://www.google.com/maps/search/?api=1&query=Estacionamento+Beto+Carrero+World+Penha+SC" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-[#eef4f8] hover:bg-[#dfe9f1] text-[#305A7C] font-bold text-xs border border-[#305A7C]/25 transition min-h-[42px]">
+                  <span class="inline-flex items-center gap-1.5"><span>📍</span><span>Estacionamento do Beto Carrero</span></span>
+                  <span aria-hidden="true" class="opacity-70">↗</span>
+                </a>
+              </div>
+            </div>`;
+          }
+
+          if (trimmed === 'CARDS_APARTAMENTOS') {
+            const aptCards = [
+              {
+                title: 'Wi-Fi',
+                paragraphs: [
+                  '<strong class="font-bold text-[#111827]">Apartamento:</strong> rede e senha na mensagem da <strong class="font-bold text-[#305A7C]">Érica</strong> e na plaquinha do lado de dentro da porta.',
+                  '<strong class="font-bold text-[#111827]">Área de lazer:</strong> rede <strong class="font-bold text-[#305A7C]">ecomarine_recepção</strong> · senha <strong class="font-bold text-[#305A7C]">ecomarine2021</strong>.'
+                ]
+              },
+              {
+                title: 'Ar-condicionado',
+                paragraphs: [
+                  'Os aparelhos são <strong class="font-bold text-[#111827]">quente/frio</strong>. Térreo: na sala e no quarto. Andar superior: no quarto. Suíte: um aparelho.',
+                  'Ao sair, desliguem o ar e os eletrônicos.'
+                ]
+              },
+              {
+                title: 'Geladeira, forno e cozinha',
+                paragraphs: [
+                  'A geladeira chega <strong class="font-bold text-[#111827]">desligada</strong>: girem o termostato para <strong class="font-bold text-[#111827]">02 ou mais</strong>.',
+                  'O forno elétrico tem função <strong class="font-bold text-[#111827]">AIR FRY</strong>; o manual está na gaveta da cozinha. Cooktop a gás.',
+                  'A louça é de vocês durante a estadia: lavem no dia a dia.'
+                ]
+              },
+              {
+                title: 'Água quente, chuveiro e tomadas',
+                paragraphs: [
+                  'Os chuveiros são elétricos. As torneiras das pias têm água fria. A rede elétrica é <strong class="font-bold text-[#111827]">220V</strong>.'
+                ]
+              },
+              {
+                title: 'Limpeza e troca de toalhas durante a estadia',
+                paragraphs: [
+                  'Durante a estadia o apartamento é exclusivo da família: não fazemos arrumação, limpeza nem troca de roupa de cama e banho, e ninguém entra na unidade. A limpeza completa é feita no check-out.',
+                  'Aconteceu algo urgente ou fora do comum? Chame a <strong class="font-bold text-[#305A7C]">Érica</strong> no WhatsApp: ela avalia cada caso.',
+                  'Para maquiagem e filtro solar, usem os <strong class="font-bold text-[#111827]">lenços umedecidos grátis</strong>, não as toalhas.'
+                ]
+              },
+              {
+                title: 'Vaso sanitário, detectores e kit de costura',
+                paragraphs: [
+                  'Papéis e objetos no cesto, nunca no vaso: evita entupimento.',
+                  'Há detector de calor na cozinha e de fumaça no quarto: são sensíveis, então nada de fumar dentro do apartamento.',
+                  'Tem um <strong class="font-bold text-[#111827]">kit de costura</strong> no apartamento para imprevistos.'
+                ]
+              }
+            ];
+
+            return `<div class="space-y-3">${aptCards.map((card) => `
+              <div class="rounded-2xl bg-white border border-[#305A7C]/15 p-4 text-[13.5px] leading-[1.6] text-[#1f2937] space-y-2.5 shadow-2xs">
+                <div>
+                  <p class="text-[11px] font-extrabold uppercase tracking-wide text-[#009344]">Apartamento</p>
+                  <p class="font-brand text-[16px] font-black text-[#305A7C] leading-snug mt-0.5">${card.title}</p>
+                </div>
+                ${card.paragraphs.map((p) => `<p>${p}</p>`).join('')}
+              </div>`).join('')}</div>`;
+          }
+
+          if (trimmed === 'CARDS_ESTRUTURA') {
+            return `<div class="space-y-3">
+              <div class="rounded-2xl bg-white border border-[#305A7C]/15 p-4 text-[13.5px] leading-[1.6] text-[#1f2937] space-y-2.5 shadow-2xs">
+                <div>
+                  <p class="text-[11px] font-extrabold uppercase tracking-wide text-[#009344]">Estrutura</p>
+                  <p class="font-brand text-[16px] font-black text-[#305A7C] leading-snug mt-0.5">Churrasqueira</p>
+                </div>
+                <p>Uso gratuito com agendamento pelo WhatsApp da <strong class="font-bold text-[#305A7C]">Érica</strong>. Horários: manhã <strong class="font-bold text-[#111827]">10h–16h</strong> · noite <strong class="font-bold text-[#111827]">18h–23h</strong>.</p>
+                <p>Limpem o local e os utensílios depois do uso. Micro-ondas e liquidificador são compartilhados: guardem no mesmo lugar.</p>
+                <div class="pt-1">
+                  <a href="https://wa.me/5547999787713?text=Ol%C3%A1%20%C3%89rica!%20Gostaria%20de%20agendar%20a%20churrasqueira." target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl eco-btn-green text-white font-extrabold text-[13px] shadow-xs transition min-h-[42px]">
+                    <span>Agendar com a Érica</span>
+                  </a>
+                </div>
+              </div>
+
+              <div class="rounded-2xl bg-white border border-[#305A7C]/15 p-4 text-[13.5px] leading-[1.6] text-[#1f2937] space-y-2.5 shadow-2xs">
+                <div>
+                  <p class="text-[11px] font-extrabold uppercase tracking-wide text-[#009344]">Estrutura</p>
+                  <p class="font-brand text-[16px] font-black text-[#305A7C] leading-snug mt-0.5">Estacionamento</p>
+                </div>
+                <p><strong class="font-bold text-[#111827]">1 vaga gratuita por apartamento</strong>, sem numeração fixa. Não vale para convidados ou carro extra. Não estacionem perto da rampa de acessibilidade.</p>
+              </div>
+
+              <div class="rounded-2xl bg-white border border-[#305A7C]/15 p-4 text-[13.5px] leading-[1.6] text-[#1f2937] space-y-2.5 shadow-2xs">
+                <div>
+                  <p class="text-[11px] font-extrabold uppercase tracking-wide text-[#009344]">Estrutura</p>
+                  <p class="font-brand text-[16px] font-black text-[#305A7C] leading-snug mt-0.5">Cadeiras de praia, guarda-sol e carrinho de bebê</p>
+                </div>
+                <p>Temos cadeiras, guarda-sol e carrinho de transporte. Usem o kit já montado e lavem tudo na mangueira ao lado do portão da garagem.</p>
+                <p>Emprestamos <strong class="font-bold text-[#111827]">carrinho de bebê sem custo</strong>: peçam com antecedência.</p>
+              </div>
+            </div>`;
+          }
+
+          if (trimmed === 'BTN_PADARIAS') {
+            return `<div class="pt-0.5"><button type="button" onclick="window.openFoodFromStructure()" class="w-full inline-flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-[#eef4f8] hover:bg-[#dfe9f1] text-[#305A7C] font-bold text-xs border border-[#305A7C]/25 transition min-h-[42px] cursor-pointer"><span>Ver padarias e mercados</span><span aria-hidden="true" class="opacity-70">→</span></button></div>`;
+          }
+
+          if (trimmed === 'BTN_CHURRASQUEIRA') {
+            return `<div class="pt-0.5"><a href="https://wa.me/5547999787713?text=Ol%C3%A1%20%C3%89rica!%20Gostaria%20de%20agendar%20a%20churrasqueira." target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl eco-btn-green text-white font-extrabold text-[13px] shadow-xs transition min-h-[42px]"><span>Agendar com a Érica</span></a></div>`;
+          }
+
+          const reviewMatch = trimmed.match(/^⭐\s*AVALIAR:\s*(https?:\/\/\S+)$/);
+          if (reviewMatch) {
+            const url = reviewMatch[1];
+            let label = 'Avaliar o Ecomarine';
+            if (/g\.page/i.test(url)) label = 'Avaliar no Google';
+            else if (/tripadvisor/i.test(url)) label = 'Avaliar no TripAdvisor';
+            else if (/facebook/i.test(url)) label = 'Avaliar no Facebook';
+            return `<div class="pt-0.5"><a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-[#fff9e6] hover:bg-[#fff0c2] text-black font-bold text-xs border border-[#F6931E]/50 transition min-h-[42px]"><span class="inline-flex items-center gap-1.5"><span>⭐</span><span>${label}</span></span><span aria-hidden="true" class="opacity-70">↗</span></a></div>`;
+          }
+
+          if (trimmed.startsWith('### ')) {
+            const cleanTitle = escapeHtml(trimmed.replace(/^###\s+/, ''));
+            const lowerTitle = normalizeText(cleanTitle);
+            let themeClass = 'bg-[#eef4f8] text-[#305A7C] border-l-4 border-[#305A7C]';
+            if (lowerTitle.includes('pizzaria')) {
+              themeClass = 'bg-[#fff4e6] text-[#c2410c] border-l-4 border-[#F6931E]';
+            } else if (lowerTitle.includes('hamburguer') || lowerTitle.includes('lanche')) {
+              themeClass = 'bg-[#fffbeb] text-[#b45309] border-l-4 border-[#FFE500]';
+            } else if (lowerTitle.includes('restaurante')) {
+              themeClass = 'bg-[#eef4f8] text-[#305A7C] border-l-4 border-[#305A7C]';
+            } else if (lowerTitle.includes('padaria') || lowerTitle.includes('mercado')) {
+              themeClass = 'bg-[#f2f9e6] text-[#009344] border-l-4 border-[#85C309]';
+            }
+            return `<p class="section-title font-brand text-[16px] font-black tracking-tight px-3.5 py-2 rounded-r-xl shadow-2xs ${themeClass}">${cleanTitle}</p>`;
+          }
+
+          const formatted = escapeHtml(trimmed)
+            .replace(/\*\*([^*]+)\*\*/g, '<strong class="font-bold text-[#305A7C]">$1</strong>')
+            .replace(/\*([^*]+)\*/g, '<em class="italic opacity-80">$1</em>');
+          return `<p class="leading-[1.68]">${formatted}</p>`;
+        });
+
+        return `<div class="assistant-prose">${htmlBlocks.join('')}</div>`;
+      }
+
+      function buildEmergencyResponse() {
+        return 'ALERTA_EMERGENCIA';
+      }
+
+      function buildPoolResponse() {
+        return [
+          'ALERTA_PISCINA_SEGURANCA',
+          '### 🏊 Como aproveitar a Piscina e a Jacuzzi',
+          'A **piscina** e a **jacuzzi** **não são aquecidas** — a água acompanha o clima gostoso de Penha. 🌊',
+          'Para ligar a hidromassagem, basta girar para cima o **botão preto** na parte externa da casa de máquinas (e desligar ao terminar, ajudando a manter o espaço sempre pronto para a próxima família). 💙'
+        ].join('\n\n');
+      }
+
+      function buildSafetyRulesResponse() {
+        return [
+          '### 🛡️ Um combinado simples para todo mundo curtir em paz',
+          'No Ecomarine, cada regra existe por um único motivo: **proteger a sua família** e garantir noites tranquilas para quem vai aproveitar o parque no dia seguinte.',
+          '### 🏊 Piscina e Jacuzzi (não aquecidas)',
+          '• **Crianças sempre sob supervisão** dentro e perto da água (mesmo na parte rasa).\n• **Portão sempre fechado** após o uso.\n• Sem vidro na área da piscina, sem mergulho no spa e sem usar a cascata como escorregador.',
+          '⚠️ **Botão Vermelho de Emergência:** na parte externa da casa de máquinas (abaixo do botão preto da jacuzzi). Desliga todo o sistema da piscina na hora.',
+          '### 🏡 Apartamento e Portões',
+          '• **Portões social, da garagem e da piscina** sempre fechados — é a nossa barreira de segurança e privacidade.\n• Atenção com crianças na **barreira física de acesso ao segundo andar**.',
+          '• **Zero fumaça:** não é permitido fumar dentro dos apartamentos (temos detectores sensíveis de calor na cozinha e fumaça no quarto) nem nas áreas comuns perto de crianças.',
+          '### 🌙 Silêncio e Emergências',
+          '• **Silêncio das 22h às 8h:** o descanso das crianças (e o seu!) agradece. 💙\n• Em emergência, ligue primeiro para **193 Bombeiros**, **192 SAMU** ou **190 Polícia** e depois avise a **Érica** no **+55 47 99978-7713**.'
+        ].join('\n\n');
+      }
+
+      function buildTopicBlock(topic) {
+        switch (topic) {
+          case 'emergency':
+            return buildEmergencyResponse();
+
+          case 'safety_rules':
+            return buildSafetyRulesResponse();
+
+          case 'pool':
+            return buildPoolResponse();
+
+          case 'checkin_checkout':
+            return [
+              '### 🕒 Check-in e Check-out',
+              '**Check-in:** a partir das **15h** · **Check-out:** até as **11h**.',
+              '### ✨ Como você pode ganhar tempo extra (sem custo)',
+              'Quando o apartamento fica pronto antes das 15h, nós **adoramos liberar a entrada mais cedo sem custo extra** — é só a **Érica** confirmar. Enquanto isso, fiquem à vontade para curtir a estrutura da pousada sem esperar do lado de fora!',
+              '### 🤝 Uma gentileza que vira corrente do bem',
+              'No check-out, deixar o **apartamento arrumado**, a **louça lavada** e o **lixo recolhido** (inclusive o cesto do banheiro, na lixeira externa ao lado do portão social) faz toda diferença: é assim que conseguimos liberar mais cedo a chegada da próxima família — exatamente como fazemos pela sua! 💙',
+              'Precisa sair depois das **11h**? Combine antes com a **Érica** no WhatsApp **+55 47 99978-7713** (sujeito à agenda do dia).'
+            ].join('\n\n');
+
+          case 'cleaning_laundry':
+            return [
+              '### ☕ Café da manhã',
+              'Não servimos café da manhã: cada apartamento tem cozinha completa para vocês fazerem no seu tempo.',
+              'BTN_PADARIAS',
+              '### 🛏️ Privacidade total na sua estadia',
+              'Enquanto vocês estão aqui, o apartamento é **100% da sua família**: ninguém entra na unidade, por isso **não fazemos arrumação nem troca de toalhas ou roupa de cama**. A limpeza completa acontece no check-out.',
+              'Deixamos **lenços umedecidos grátis** para remover maquiagem e filtro solar — assim as toalhas ficam impecáveis e todo mundo aproveita com conforto. Aconteceu algo urgente? Fale com a **Érica** no **+55 47 99978-7713**.',
+              '### 🧺 Lavanderia gratuita (para facilitar sua viagem)',
+              'Disponível para hóspedes **a partir das 17h** (das **8h às 17h** ela trabalha a todo vapor com nossa equipe de limpeza).',
+              '• Use **somente sabão líquido**.\n• Retire as roupas da secadora assim que finalizar os **30 minutos**.\n• Não seque calçados ou objetos rígidos — assim o aparelho continua funcionando perfeitamente para todos. ✨'
+            ].join('\n\n');
+
+          case 'wifi_apartment':
+            return [
+              '### 📶 Wi-Fi',
+              '**Apartamento:** rede e senha na mensagem da **Érica** e na plaquinha do lado de dentro da porta.',
+              '**Área de lazer:** rede **ecomarine_recepção** · senha **ecomarine2021**.',
+              '### ❄️ Ar-condicionado',
+              'Os aparelhos são **quente/frio**. Térreo: na sala e no quarto. Andar superior: no quarto. Suíte: um aparelho.',
+              'Ao sair, desliguem o ar e os eletrônicos.',
+              '### 🍳 Geladeira, forno e cozinha',
+              'A geladeira chega **desligada**: girem o termostato para **02 ou mais**.',
+              'O forno elétrico tem função **AIR FRY**; o manual está na gaveta da cozinha. Cooktop a gás.',
+              'A louça é de vocês durante a estadia: lavem no dia a dia.',
+              '### ⚡ Água quente, chuveiro e tomadas',
+              'Os chuveiros são elétricos. As torneiras das pias têm água fria. A rede elétrica é **220V**.',
+              '### 🛏️ Limpeza e troca de toalhas durante a estadia',
+              'Durante a estadia o apartamento é exclusivo da família: não fazemos arrumação, limpeza nem troca de roupa de cama e banho, e ninguém entra na unidade. A limpeza completa é feita no check-out.',
+              'Aconteceu algo urgente ou fora do comum? Chame a **Érica** no WhatsApp: ela avalia cada caso.',
+              'Para maquiagem e filtro solar, usem os **lenços umedecidos grátis**, não as toalhas.',
+              '### 🚽 Vaso sanitário, detectores e kit de costura',
+              'Papéis e objetos no cesto, nunca no vaso: evita entupimento.',
+              'Há detector de calor na cozinha e de fumaça no quarto: são sensíveis, então nada de fumar dentro do apartamento.',
+              'Tem um **kit de costura** no apartamento para imprevistos.'
+            ].join('\n\n');
+
+          case 'amenities':
+            return [
+              '### 🔥 Churrasqueira',
+              'Uso gratuito com agendamento pelo WhatsApp da **Érica**. Horários: manhã **10h–16h** · noite **18h–23h**.',
+              'Limpem o local e os utensílios depois do uso. Micro-ondas e liquidificador são compartilhados: guardem no mesmo lugar.',
+              'BTN_CHURRASQUEIRA',
+              '### 🚗 Estacionamento',
+              '**1 vaga gratuita por apartamento**, sem numeração fixa. Não vale para convidados ou carro extra. Não estacionem perto da rampa de acessibilidade.',
+              '### 🏖️ Cadeiras de praia, guarda-sol e carrinho de bebê',
+              'Temos cadeiras, guarda-sol e carrinho de transporte. Usem o kit já montado e lavem tudo na mangueira ao lado do portão da garagem.',
+              'Emprestamos **carrinho de bebê sem custo**: peçam com antecedência.'
+            ].join('\n\n');
+
+          case 'pet':
+            return [
+              '### 🐾 Seu amigo de quatro patas é bem-vindo!',
+              'Aceitamos **1 cão de pequeno porte (até 10 kg)** e temperamento dócil por apartamento, com **taxa por diária** informada pela **Érica** na reserva.',
+              '### 🤝 Combinados para uma estadia leve para todos',
+              '• O pet fica no apartamento com você e **não pode ficar sozinho** na unidade.\n• Traga guia e material de higiene — e preserve toalhas e lençóis da pousada.\n• Temos **cercadinho disponível** se precisar!',
+              'Para consultar a taxa ou avisar sobre um pet ainda não informado, chame a **Érica** no WhatsApp **+55 47 99978-7713**.'
+            ].join('\n\n');
+
+          case 'beto_carrero':
+            return [
+              'CARD_BETO_INGRESSOS',
+              'CARD_BETO_ESTACIONAMENTO'
+            ].join('\n\n');
+
+          case 'food':
+            return [
+              '### 🍕 Pizzarias (começando pela nossa nº 1)',
+              '📍 LOCAL: Cowboys da Pizza | A melhor da região e a mais pertinho, com ambiente temático | https://www.google.com/maps/search/?api=1&query=Cowboys+da+Pizza+Penha+SC',
+              '📍 LOCAL: Chef Jhon Pizzas e Esfihas |  | https://www.google.com/maps/search/?api=1&query=Chef+Jhon+Pizzas+e+Esfihas+Penha+SC',
+              '📍 LOCAL: Pizzaria Don Diovani |  | https://www.google.com/maps/search/?api=1&query=Pizzaria+Don+Diovani+Penha+SC',
+              '📍 LOCAL: La Barca Pizzaria e Choperia |  | https://www.google.com/maps/search/?api=1&query=La+Barca+Pizzaria+e+Choperia+Penha+SC',
+              '📍 LOCAL: Pizzaria Don Léo\'s |  | https://www.google.com/maps/search/?api=1&query=Pizzaria+Don+L%C3%A90%27s+Penha+SC',
+              '### 🍔 Hamburguerias e lanches',
+              '📍 LOCAL: Jack\'s Burguer | a opção mais próxima do Ecomarine | https://www.google.com/maps/search/?api=1&query=Jacks+Burguer+Av+Eug%C3%AAnio+Krause+5134+Penha+SC',
+              '📍 LOCAL: Kustom Burguers | ambiente temático e ótima qualidade | https://www.google.com/maps/search/?api=1&query=Kustom+Burguers+Av+Eug%C3%AAnio+Krause+3425+Penha+SC',
+              '📍 LOCAL: Rota Burguers |  | https://www.google.com/maps/search/?api=1&query=Rota+Burguers+Av+Eug%C3%AAnio+Krause+1181+Penha+SC',
+              '📍 LOCAL: Burger Films | hamburgueria temática inspirada em filmes: sucesso com as crianças | https://www.google.com/maps/search/?api=1&query=Burger+Films+Av+Alfredo+Brunetti+631+Penha+SC',
+              '📍 LOCAL: Coizarada | famoso pelos pastéis e lanches | https://maps.app.goo.gl/fUDJrfiLuiqE467u5',
+              '### 🍽️ Restaurantes (mais 💲 = mais caro)',
+              `📍 LOCAL: Lindomar (${'💲'.repeat(1)}) | self-service e à la carte | https://goo.gl/maps/3fQ6DqwScW4nWSZB8`,
+              `📍 LOCAL: Brasileirinho Beach Restaurante (${'💲'.repeat(2)}) | frutos do mar em frente ao portão de funcionários do Beto Carrero | https://maps.app.goo.gl/nAZfnttuT4bCGNt1A`,
+              `📍 LOCAL: Haus Heringuer (${'💲'.repeat(2)}) | culinária alemã | https://goo.gl/maps/DyXyyFFSbt1R5exQ9`,
+              `📍 LOCAL: Restaurante Narval (${'💲'.repeat(2)}) | frutos do mar em frente à Praia Grande | https://goo.gl/maps/Jn6QShyBHEwNwvT97`,
+              `📍 LOCAL: Petisqueira Sombreiro (${'💲'.repeat(3)}) | frutos do mar | https://goo.gl/maps/uZ2yUiiCqxbL12vb6`,
+              `📍 LOCAL: Casa do Tempero (${'💲'.repeat(4)}) | frutos do mar e carnes | https://goo.gl/maps/PJBa4gZ17Pu8x41P9`,
+              '### 🥖 Padarias e mercados',
+              '📍 LOCAL: Pães e Doces Lupã | cafeteria, panificadora e refeição à la carte | https://goo.gl/maps/KW5U7BsYhmXQ21Rc9',
+              '📍 LOCAL: Panificadora e Mercearia Glória |  | https://www.google.com/maps/search/?api=1&query=Panificadora+e+Mercearia+Gl%C3%B3ria+Penha+SC',
+              '📍 LOCAL: Supermercado Nosso Ponto (Mercado Silva) | o mais próximo; aceita pedido por WhatsApp e entrega no Ecomarine | https://goo.gl/maps/zbxHrmJDu7vQHtkY8',
+              '📍 LOCAL: Supermercado Koch | aceita compras pela internet e entrega no Ecomarine | https://goo.gl/maps/qmJNkRxLrHpCYctS8',
+              '📍 LOCAL: Fort Atacadista |  | https://maps.app.goo.gl/k1uYTFQrCPjnCX3DA'
+            ].join('\n\n');
+
+          case 'tours_beaches':
+            return [
+              '### 🏖️ Praias em Penha',
+              '🏖️ PRAIA: Praia de Armação | a apenas 600 m do Ecomarine | https://www.google.com/maps/search/?api=1&query=Praia+de+Arma%C3%A7%C3%A3o+Penha+SC',
+              '🏖️ PRAIA: Bacia da Vovó | tranquila e favorita das crianças (chegue antes das 9h nos fins de semana) | https://www.google.com/maps/search/?api=1&query=Praia+Bacia+da+Vov%C3%B3+Penha+SC',
+              '🏖️ PRAIA: Praia do Poá | ótima para banho | https://www.google.com/maps/search/?api=1&query=Praia+do+Po%C3%A1+Penha+SC',
+              '🏖️ PRAIA: Praia Grande (Bandeira Azul) | ótima para banho | https://www.google.com/maps/search/?api=1&query=Praia+Grande+Penha+SC',
+              '🏖️ PRAIA: Praia Vermelha | ótima para banho | https://www.google.com/maps/search/?api=1&query=Praia+Vermelha+Penha+SC',
+              '🏖️ PRAIA: Praia do Cascalho | linda para o pôr do sol | https://www.google.com/maps/search/?api=1&query=Praia+do+Cascalho+Penha+SC',
+              '### 🚤 Passeios turísticos',
+              '🔗 ITEM: Penha Passeios | (nossa parceira oficial) parapente, city tour, buggy e passeios em geral | https://penhapasseios.com.br/',
+              '📍 LOCAL: Escuna Capitão Gato | passeio de 1h30 por trás da Ilha de Penha. Contato: (47) 99966-2268 | https://www.google.com/maps/search/?api=1&query=Escuna+Capit%C3%A3o+Gato+Penha+SC',
+              '📍 LOCAL: Ar Mar Ação Ecoturismo | caiaque, stand up paddle, flutuação e trilhas. Contato: (47) 98809-9126 | https://www.google.com/maps/search/?api=1&query=Ar+Mar+A%C3%A7%C3%A3o+Ecoturismo+Penha+SC',
+              '### 🏦 Bancos e caixa eletrônico',
+              'Em Penha e Piçarras: **Caixa**, **Banco do Brasil**, **Bradesco**, **Sicoob**, **Sicredi** e **Credifoz**. Os demais ficam em **Itajaí** (cerca de 20 km). No Beto Carrero há **caixa 24h** e agência **Bradesco**.',
+              '📍 LOCAL: Caixa Econômica |  | https://www.google.com/maps/search/?api=1&query=Caixa+Econ%C3%B4mica+Federal+Penha+SC',
+              '📍 LOCAL: Banco do Brasil |  | https://www.google.com/maps/search/?api=1&query=Banco+do+Brasil+Penha+SC',
+              '📍 LOCAL: Bradesco |  | https://www.google.com/maps/search/?api=1&query=Bradesco+Penha+SC',
+              '📍 LOCAL: Sicoob |  | https://www.google.com/maps/search/?api=1&query=Sicoob+Penha+SC',
+              '📍 LOCAL: Sicredi |  | https://www.google.com/maps/search/?api=1&query=Sicredi+Penha+SC',
+              '📍 LOCAL: Credifoz |  | https://www.google.com/maps/search/?api=1&query=Credifoz+Penha+SC',
+              '📍 LOCAL: Caixa 24h e Bradesco no Beto Carrero |  | https://www.google.com/maps/search/?api=1&query=Banco+Bradesco+Beto+Carrero+World+Penha+SC',
+              '📍 LOCAL: Outros bancos em Itajaí |  | https://www.google.com/maps/search/?api=1&query=Bancos+Centro+Itaja%C3%AD+SC'
+            ].join('\n\n');
+
+          case 'reviews':
+            return [
+              'Que alegria saber que a estadia está sendo especial! ⭐ Contar isso para outras famílias significa muito para nós — e marquem também **@ecomarineapart** no Instagram para repostarmos!',
+              '⭐ AVALIAR: https://g.page/r/CTNwClne8Q4fEAg/review',
+              '⭐ AVALIAR: https://www.tripadvisor.com.br/UserReviewEdit-g1910072-d23648429-Ecomarine_Apart_Hotel-Penha_State_of_Santa_Catarina.html',
+              '⭐ AVALIAR: https://www.facebook.com/ecomarineapart/reviews'
+            ].join('\n\n');
+
+          case 'identity':
+            return [
+              'Eu sou a **Central de Dúvidas** virtual do **Ecomarine Apart-hotel**, não a **Érica** em pessoa. 💬',
+              'A **Érica** atende online pelo WhatsApp **+55 47 99978-7713** e responde pessoalmente assim que puder.'
+            ].join('\n\n');
+
+          default:
+            return null;
+        }
+      }
+
+      function detectTopics(rawText) {
+        const t = normalizeText(rawText);
+        const found = [];
+        const add = (topic) => {
+          if (!found.includes(topic)) found.push(topic);
+        };
+
+        if (/\b(afog|afogamento|emergencia|acidente|mal estar|mal-estar|incendio|fogo|invasao|socorro|desmaio|sangramento|farmacia|remedio|drogaria|farmafaita|preco popular|posto de saude|upa|hospital)\b/.test(t)) {
+          add('emergency');
+        }
+
+        if (/\b(regras de seguranca|seguranca|convivencia|normas|proibido|pode fumar|fumar|cigarro|silencio|barreira)\b/.test(t)) {
+          add('safety_rules');
+        }
+
+        if (/\b(quem fala|voce e a erica|fala com a erica|central de duvidas|quem e voce|atendente)\b/.test(t)) {
+          add('identity');
+        }
+
+        if (/\b(piscina|jacuzzi|hidro|hidromassagem|cascata|spa|aquecida|aquecidas)\b/.test(t)) {
+          add('pool');
+        }
+
+        if (/\b(checkin|check-in|checkout|check-out|horario|chegada|saida|antecipada|tardia|15h|11h|louca|lixo)\b/.test(t)) {
+          add('checkin_checkout');
+        }
+
+        if (/\b(limpeza|arrumacao|toalha|toalhas|lencol|enxoval|lavanderia|lavar roupa|secadora|sabao|ferro|servico|servicos|cafe da manha|cafe)\b/.test(t)) {
+          add('cleaning_laundry');
+        }
+
+        if (/\b(wifi|wi-fi|internet|senha|portao|porta|fechadura|geladeira|forno|air fry|220v|ar condicionado|chuveiro|apartamento)\b/.test(t)) {
+          add('wifi_apartment');
+        }
+
+        if (/\b(churrasqueira|churrasco|estacionamento|vaga|carro|garagem|cadeira|guarda sol|carrinho|praia|estrutura)\b/.test(t)) {
+          add('amenities');
+        }
+
+        if (/\b(pet|cachorro|cao|animal|gato|cercadinho)\b/.test(t)) {
+          add('pet');
+        }
+
+        if (/\b(beto carrero|ingresso|ingressos|parque|passaporte|fast pass|altura minima)\b/.test(t)) {
+          add('beto_carrero');
+        }
+
+        if (/\b(pizza|pizzaria|pizzarias|restaurante|restaurate|restaurantes|comer|almoco|jantar|hamburguer|hamburgueria|lanche|padaria|mercado|supermercado|alemao|alema|haus|heringuer|frutos do mar|peixe|carne|pastel|self service|self-service)\b/.test(t)) {
+          add('food');
+        }
+
+        if (/\b(praia|praias|passeio|passeios|escuna|buggy|parapente|bacia da vovo|armacao|cascalho|banco|bancos|caixa eletronico|caixa 24h|saque|sicoob|sicredi|credifoz|bradesco|banco do brasil|caixa economica)\b/.test(t)) {
+          add('tours_beaches');
+        }
+
+        if (/\b(avaliar|avaliacoes|avaliacao|amamos|adoramos|excelente|nota 10|elogio|instagram)\b/.test(t)) {
+          add('reviews');
+        }
+
+        return found;
+      }
+
+      function generateAssistantReply(rawText) {
+        const topics = detectTopics(rawText);
+
+        if (topics.includes('emergency')) {
+          return buildEmergencyResponse();
+        }
+
+        if (!topics.length) {
+          const googleQuery = encodeURIComponent(`${rawText.trim()} Penha SC`);
+          const googleUrl = `https://www.google.com/search?q=${googleQuery}`;
+          return [
+            'Não encontrei essa informação exata nas orientações da casa e prefiro não confirmar nada sem ter certeza para não gerar erro na sua estadia. 😊',
+            'Você pode pesquisar direto no Google em Penha/SC tocando abaixo:',
+            `🔗 SITE: ${googleUrl}`,
+            'Ou fale diretamente com a **Érica** pelo WhatsApp **+55 47 99978-7713** — ela atende online e responde assim que puder!'
+          ].join('\n\n');
+        }
+
+        const blocks = topics
+          .map((topic) => buildTopicBlock(topic))
+          .filter(Boolean);
+
+        return blocks.join('\n\n');
+      }
+
+      function appendMessage(sender, text) {
+        const container = document.getElementById('chat-messages');
+        if (!container) return;
+
+        sessionState.messageCount += 1;
+        const isUser = sender === 'user';
+
+        const wrapper = document.createElement('div');
+        wrapper.className = `msg-anim flex ${isUser ? 'justify-end' : 'justify-start'}`;
+
+        const bubble = document.createElement('div');
+        if (isUser) {
+          bubble.className =
+            'max-w-[86%] rounded-2xl rounded-tr-sm bg-[#305A7C] text-white px-4 py-3.5 text-sm leading-[1.65] shadow-xs';
+          bubble.textContent = text;
+        } else {
+          bubble.className =
+            'max-w-[94%] rounded-2xl rounded-tl-sm bg-white border border-[#305A7C]/15 text-black px-4 py-4 text-sm leading-[1.68] shadow-xs';
+          bubble.innerHTML = renderFormattedText(text);
+        }
+
+        wrapper.appendChild(bubble);
+        container.appendChild(wrapper);
+        container.scrollTop = 0;
+      }
+
+      function renderQuickTopics() {
+        const box = document.getElementById('quick-topics');
+        if (!box) return;
+
+        QUICK_TOPICS.forEach((item) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+
+          let styleClasses =
+            'bg-white hover:bg-[#f2f9e6] text-[#305A7C] hover:text-[#009344] border-[#305A7C]/20 hover:border-[#85C309]';
+          if (item.highlight === 'emergency') {
+            styleClasses =
+              'bg-[#dc2626] hover:bg-[#b91c1c] text-white border-[#dc2626] shadow-xs';
+          } else if (item.highlight === 'security') {
+            styleClasses =
+              'bg-[#305A7C] hover:bg-[#23445e] text-white border-[#305A7C]';
+          } else if (item.highlight === 'review') {
+            styleClasses =
+              'bg-[#fff9e6] hover:bg-[#fff0c2] text-black border-[#F6931E]/50';
+          }
+
+          btn.className = `w-full min-h-[50px] px-3.5 py-2.5 rounded-2xl border text-left text-[13px] font-bold shadow-2xs transition cursor-pointer flex items-center leading-snug ${styleClasses}`;
+          btn.textContent = item.label;
+          btn.addEventListener('click', () => {
+            handleUserMessage(item.query, true);
+          });
+          box.appendChild(btn);
+        });
+      }
+
+      function handleUserMessage(rawText, clearPrevious = false) {
+        const clean = (rawText || '').trim();
+        if (!clean) return;
+
+        if (clearPrevious) {
+          const container = document.getElementById('chat-messages');
+          if (container) {
+            container.innerHTML = '';
+          }
+        }
+
+        appendMessage('user', clean);
+        const reply = generateAssistantReply(clean);
+        appendMessage('assistant', reply);
+      }
+
+      window.openFoodFromStructure = function () {
+        handleUserMessage('Quais pizzarias, restaurantes, padarias e mercados vocês indicam?', true);
+      };
+
+      function initChat() {
+        renderQuickTopics();
+
+        const form = document.getElementById('chat-form');
+        const input = document.getElementById('user-input');
+
+        if (form && input) {
+          form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const val = input.value;
+            input.value = '';
+            input.style.height = 'auto';
+            handleUserMessage(val, true);
+          });
+
+          input.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+              e.preventDefault();
+              form.dispatchEvent(new Event('submit'));
+            }
+          });
+
+          input.addEventListener('input', () => {
+            input.style.height = 'auto';
+            input.style.height = Math.min(input.scrollHeight, 128) + 'px';
+          });
+        }
+
+        appendMessage(
+          'assistant',
+          [
+            'Olá! Sejam muito bem-vindos ao **Ecomarine Apart-hotel**! 🥰',
+            'Como a **Érica** nem sempre vai estar online, criamos esta **Central de Dúvidas virtual** para vocês terem suporte a qualquer hora do dia ou da noite 🙌',
+            'Aqui vocês encontram tudo — da senha do Wi-Fi às melhores dicas de restaurantes e passeios aqui perto — é só perguntar ou tocar num tema acima! 🤩',
+            'Se precisar falar diretamente com a **Érica**, o WhatsApp dela é **+55 47 99978-7713**.'
+          ].join('\n\n')
+        );
+      }
+
+      document.addEventListener('DOMContentLoaded', initChat);
+    })();
+  </script>
+</body>
+</html>
